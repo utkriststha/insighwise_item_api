@@ -17,7 +17,7 @@ Middleware:
 """
 
 from fastapi import FastAPI, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, RedirectResponse
 from pydantic import ValidationError
 
 from app.core.database import engine, Base
@@ -47,6 +47,14 @@ async def validation_exception_handler(request: Request, exc: ValidationError):
 
 # --- Routers ---
 app.include_router(items_router)
+
+@app.get("/", tags=["Health"])
+def health():
+    """Simple home endpoint to docs"""
+    return RedirectResponse(
+        url="/docs",
+        status_code=303
+    )
 
 
 @app.get("/health", tags=["Health"])
